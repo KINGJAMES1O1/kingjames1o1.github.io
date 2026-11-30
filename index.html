@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emanuele Bazzichi — Economist</title>
+<meta name="description" content="Emanuele Bazzichi, PhD in Economics, Networks and Business Analytics (IMT School for Advanced Studies Lucca). Research on complexity economics, innovation, AI and comparative advantage.">
+<meta property="og:title" content="Emanuele Bazzichi — Economist">
+<meta property="og:description" content="Complexity economics, innovation, AI and comparative advantage.">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1f24;
+    --muted: #5b6270;
+    --rule: #dcdfe4;
+    --bg: #fdfcfa;
+    --accent: #1f3a5f;
+    --accent-soft: #eef2f7;
+    --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+  a:hover { border-bottom-color: currentColor; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(253,252,250,.94); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .nav-name { font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--ink); border: 0; }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 28px 64px; }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px;
+    align-items: start; padding: 64px 0 48px; border-bottom: 1px solid var(--rule);
+  }
+  .portrait {
+    width: 220px; height: 260px; object-fit: cover; object-position: center 30%;
+    border-radius: 3px; filter: grayscale(12%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500; font-size: 46px;
+    line-height: 1.1; margin: 0 0 8px; letter-spacing: -.01em;
+  }
+  .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+  .role strong { color: var(--ink); font-weight: 500; }
+  .hero p.bio { margin: 0 0 22px; max-width: 60ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .tags li {
+    font-size: 14px; background: var(--accent-soft); color: var(--accent);
+    padding: 3px 11px; border-radius: 999px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; font-size: 15px; font-weight: 500;
+    padding: 9px 18px; border-radius: 3px; border: 1px solid var(--accent);
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #172d4a; border-color: #172d4a; }
+  .btn-ghost { color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); }
+
+  /* Sections */
+  section { padding: 52px 0 8px; }
+  h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 30px;
+    margin: 0 0 24px; display: flex; align-items: baseline; gap: 16px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); transform: translateY(-6px); }
+  h3 { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 32px 0 14px; }
+  h3:first-of-type { margin-top: 0; }
+
+  .lead { max-width: 68ch; }
+  .lead p { margin: 0 0 16px; }
+
+  /* Paper list */
+  .papers { list-style: none; margin: 0; padding: 0; }
+  .paper { padding: 18px 0; border-top: 1px solid var(--rule); }
+  .paper:first-child { border-top: 0; padding-top: 4px; }
+  .paper-title { font-family: var(--serif); font-size: 21px; line-height: 1.3; margin: 0 0 4px; font-weight: 500; }
+  .paper-meta { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .paper-meta em { font-style: italic; }
+  .status {
+    display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: .03em;
+    padding: 1px 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px;
+    border: 1px solid var(--rule); color: var(--muted);
+  }
+  .status.review { border-color: #c9d6e6; color: var(--accent); background: var(--accent-soft); }
+  .links { margin-top: 6px; font-size: 15px; display: flex; gap: 14px; }
+
+  /* Timeline entries */
+  .entry { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 12px 0; }
+  .entry .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
+  .entry .what { margin: 0; font-weight: 600; }
+  .entry .where { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .entry .note { margin: 4px 0 0; font-size: 15.5px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  dl.skills { margin: 0; display: grid; grid-template-columns: 110px 1fr; row-gap: 8px; column-gap: 16px; }
+  dl.skills dt { color: var(--muted); font-size: 15px; padding-top: 1px; }
+  dl.skills dd { margin: 0; }
+
+  /* Contact */
+  .contact-box {
+    background: #fff; border: 1px solid var(--rule); border-radius: 4px;
+    padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 32px 56px;
+  }
+  .contact-box .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .contact-box p { margin: 0; }
+
+  footer {
+    max-width: 960px; margin: 0 auto; padding: 24px 28px 40px;
+    border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
+    .portrait { width: 160px; height: 190px; }
+    h1 { font-size: 36px; }
+    .entry { grid-template-columns: 1fr; gap: 2px; }
+    .two-col { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media print {
+    nav, .actions { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Emanuele Bazzichi</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#papers">Papers</a>
+      <a href="#talks">Talks</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===== Intro ===== -->
+  <header class="hero">
+    <img class="portrait" src="assets/photo.jpg" alt="Portrait of Emanuele Bazzichi">
+    <div>
+      <h1>Emanuele Bazzichi</h1>
+      <p class="role"><strong>PhD in Economics, Networks and Business Analytics</strong><br>
+        IMT School for Advanced Studies Lucca</p>
+      <p class="bio">
+        I am an economist working at the intersection of complexity economics, network science and machine learning.
+        My research studies how countries develop comparative advantages and how artificial intelligence is reshaping
+        research activity and innovation.
+      </p>
+      <ul class="tags">
+        <li>Complexity Economics</li>
+        <li>Innovation</li>
+        <li>Artificial Intelligence</li>
+        <li>Comparative Advantage</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="files/Emanuele_Bazzichi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn btn-ghost" href="mailto:emabazzichi@gmail.com">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Research ===== -->
+  <section id="research">
+    <h2>Research</h2>
+    <div class="lead">
+      <p>
+        My doctoral work, supervised by Prof. Massimo Riccaboni at IMT Lucca, follows two connected lines of inquiry.
+      </p>
+      <p>
+        <strong>Predicting comparative advantage.</strong> Using network science and machine learning, I model
+        how the structure of related products and capabilities shapes which new export specialisations a country is
+        likely to develop, and how competition between countries changes the classic principle of relatedness.
+      </p>
+      <p>
+        <strong>AI, R&amp;D and innovation.</strong> I study how artificial intelligence affects research activity,
+        and in particular whether it helps inventors recombine knowledge from distant fields.
+      </p>
+      <p>
+        During my PhD I was a visiting researcher at the Institute for New Economic Thinking, University of Oxford
+        (2024–25), and at the TIK Centre for Technology, Innovation and Culture, University of Oslo (2025).
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Papers ===== -->
+  <section id="papers">
+    <h2>Papers</h2>
+
+    <h3>Publications &amp; papers under review</h3>
+    <ul class="papers">
+      <li class="paper">
+        <p class="paper-title">Bridging distant ideas: The impact of AI on R&amp;D and recombinant innovation</p>
+        <p class="paper-meta">with M. Riccaboni and F. Castellacci (2026)</p>
+        <p class="paper-meta"><span class="status review">Under review</span>Special Issue “GenAI and Economics”, <em>Journal of Economic Behavior &amp; Organization</em></p>
+        <div class="links"><a href="https://arxiv.org/abs/2604.02189" target="_blank" rel="noopener">arXiv:2604.02189 ↗</a></div>
+      </li>
+      <li class="paper">
+        <p class="paper-title">A Competition–Aware Principle of Relatedness</p>
+        <p class="paper-meta">with M. Riccaboni</p>
+        <p class="paper-meta"><span class="status review">Under review</span><em>Journal of Evolutionary Economics</em></p>
+      </li>
+    </ul>
+
+    <h3>Working papers</h3>
+    <ul class="papers">
+      <li class="paper">
+        <p class="paper-title">Accuracy or Consistency? Multi-Scale Export Prediction with Machine Learning</p>
+        <p class="paper-meta">with M. Riccaboni</p>
+        <p class="paper-meta"><span class="status">Working paper</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Talks ===== -->
+  <section id="talks">
+    <h2>Conferences</h2>
+    <div class="entry"><div class="when">Jul 2026</div><div>
+      <p class="what">Beyond Automation: GenAI and Economics</p>
+      <p class="where">East China Normal University · Shanghai, China</p></div></div>
+    <div class="entry"><div class="when">May 2026</div><div>
+      <p class="what">Warsaw Innovation and Regional Economics Conference</p>
+      <p class="where">University of Warsaw · Warsaw, Poland</p></div></div>
+    <div class="entry"><div class="when">Apr 2026</div><div>
+      <p class="what">AI for Science and Innovation</p>
+      <p class="where">IMT School for Advanced Studies Lucca · Lucca, Italy</p></div></div>
+    <div class="entry"><div class="when">Jul 2024</div><div>
+      <p class="what">Conference on Economic Complexity</p>
+      <p class="where">Corvinus University of Budapest · Budapest, Hungary</p></div></div>
+    <div class="entry"><div class="when">Jun 2024</div><div>
+      <p class="what">Econophysics Colloquium 2024</p>
+      <p class="where">Complexity Science Hub · Vienna, Austria</p></div></div>
+  </section>
+
+  <!-- ===== CV ===== -->
+  <section id="cv">
+    <h2>Curriculum Vitae</h2>
+
+    <h3>Education</h3>
+    <div class="entry"><div class="when">2021 – 2026</div><div>
+      <p class="what">PhD in Systems Science — Economics, Networks and Business Analytics</p>
+      <p class="where">IMT School for Advanced Studies Lucca</p>
+      <p class="note">Advisor: Prof. Massimo Riccaboni · Final evaluation: Excellent</p></div></div>
+    <div class="entry"><div class="when">2018 – 2021</div><div>
+      <p class="what">MSc in Economics</p>
+      <p class="where">University of Pisa and Sant’Anna School of Advanced Studies</p>
+      <p class="note">110/110 cum laude</p></div></div>
+    <div class="entry"><div class="when">2014 – 2017</div><div>
+      <p class="what">BSc in Business Economics</p>
+      <p class="where">University of Pisa</p>
+      <p class="note">110/110 cum laude</p></div></div>
+
+    <h3>Research visits</h3>
+    <div class="entry"><div class="when">Jun – Oct 2025</div><div>
+      <p class="what">TIK Centre for Technology, Innovation and Culture</p>
+      <p class="where">University of Oslo · Norway</p></div></div>
+    <div class="entry"><div class="when">Oct 2024 – Jan 2025</div><div>
+      <p class="what">Institute for New Economic Thinking</p>
+      <p class="where">University of Oxford · United Kingdom</p></div></div>
+
+    <h3>Teaching</h3>
+    <div class="entry"><div class="when">2020</div><div>
+      <p class="what">Teaching Tutor, Microeconomics</p>
+      <p class="where">University of Pisa</p></div></div>
+    <div class="entry"><div class="when">2019</div><div>
+      <p class="what">Teaching Tutor, Macroeconomics</p>
+      <p class="where">University of Pisa</p></div></div>
+
+    <h3>Professional qualifications</h3>
+    <div class="entry"><div class="when">2026</div><div>
+      <p class="what">Italian National Teacher Certification, Secondary Schools (60 ECTS)</p>
+      <p class="where">University of Pisa · Class A045, Business Economics and Management</p>
+      <p class="note">Final grade: 10/10</p></div></div>
+
+    <h3>Skills &amp; languages</h3>
+    <div class="two-col">
+      <dl class="skills">
+        <dt>Methods</dt><dd>Machine learning, econometrics, network analysis</dd>
+        <dt>Software</dt><dd>Python, R</dd>
+      </dl>
+      <dl class="skills">
+        <dt>Italian</dt><dd>Native</dd>
+        <dt>English</dt><dd>C1</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <div>
+        <p class="label">Email</p>
+        <p><a href="mailto:emabazzichi@gmail.com">emabazzichi@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="label">Affiliation</p>
+        <p>IMT School for Advanced Studies Lucca<br>Piazza San Francesco 19, 55100 Lucca, Italy</p>
+      </div>
+      <!-- Profiles: uncomment and add your real links
+      <div>
+        <p class="label">Profiles</p>
+        <p><a href="https://scholar.google.com/...">Google Scholar</a> · <a href="https://www.linkedin.com/in/...">LinkedIn</a> · <a href="https://orcid.org/...">ORCID</a></p>
+      </div>
+      -->
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Emanuele Bazzichi</span>
+  <span>Last updated: November 2026</span>
+</footer>
+
+</body>
+</html>
