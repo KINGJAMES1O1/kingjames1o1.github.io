@@ -1,347 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="google-site-verification" content="BVLfHN5gDoBQND8SJcN2jYmkZVkrkh9EAMglZ2agsGY" />
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emanuele Bazzichi — Economist</title>
-<meta name="description" content="Emanuele Bazzichi, PhD in Economics, Networks and Business Analytics. Research on complexity economics, innovation, AI and comparative advantage.">
-<meta property="og:title" content="Emanuele Bazzichi — Economist">
-<meta property="og:description" content="Complexity economics, innovation, AI and comparative advantage.">
-<meta property="og:image" content="assets/photo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio</title>
+<meta name="description" content="Download Meshtastic-Android-NeuralAudio, an experimental Meshtastic Android fork with offline 24kHz neural audio, Selective-Repeat ARQ, and tactical half-duplex live PTT over stock LoRa firmware. Simple Windows download guide.">
+<meta name="keywords" content="android, codec2, ham-radio, lora, mesh-network, meshtastic, neural-audio, off-grid, onnxruntime, ptt, walkie-talkie, wavtokenizer">
+<meta name="author" content="KINGJAMES1O1">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f9b8e">
+<link rel="canonical" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio">
+<meta property="og:description" content="Experimental Meshtastic Android fork with offline 24kHz neural audio, Selective-Repeat ARQ, and tactical half-duplex live PTT over stock LoRa firmware.">
+<meta property="og:url" content="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio">
+<meta property="og:site_name" content="Meshtastic-Android-NeuralAudio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio">
+<meta name="twitter:description" content="Offline 24kHz neural audio, Selective-Repeat ARQ, and live push-to-talk over stock LoRa firmware. Download guide for Windows users.">
+
 <style>
   :root {
-    --ink: #1c1f24;
-    --muted: #5b6270;
-    --rule: #dcdfe4;
-    --bg: #fdfcfa;
-    --accent: #1f3a5f;
-    --accent-soft: #eef2f7;
-    --serif: "EB Garamond", Georgia, "Times New Roman", serif;
-    --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ink: #1c2430;
+    --soft: #4a5666;
+    --line: #e2e8f0;
+    --bg: #f5f8fb;
+    --card: #ffffff;
+    --accent-a: #0f9b8e;
+    --accent-b: #f7b733;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
-  a:hover { border-bottom-color: currentColor; }
-
-  /* Navigation */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(253,252,250,.94); backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--rule);
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
   }
-  .nav-inner {
-    max-width: 960px; margin: 0 auto; padding: 14px 28px;
-    display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  }
-  .nav-name { font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--ink); border: 0; }
-  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
-  .nav-links a { color: var(--muted); }
-  .nav-links a:hover { color: var(--accent); }
-
-  main { max-width: 960px; margin: 0 auto; padding: 0 28px 64px; }
-
-  /* Hero */
   .hero {
-    display: grid; grid-template-columns: 220px 1fr; gap: 48px;
-    align-items: start; padding: 64px 0 48px; border-bottom: 1px solid var(--rule);
-  }
-  .portrait {
-    width: 220px; height: 260px; object-fit: cover; object-position: center 30%;
-    border-radius: 3px; filter: grayscale(12%);
-    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+    background: var(--card);
+    border-radius: 18px;
+    padding: 36px 30px;
+    box-shadow: 0 2px 14px rgba(16, 32, 51, 0.07);
+    border: 1px solid var(--line);
   }
   h1 {
-    font-family: var(--serif); font-weight: 500; font-size: 46px;
-    line-height: 1.1; margin: 0 0 8px; letter-spacing: -.01em;
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+    color: #102033;
   }
-  .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
-  .role strong { color: var(--ink); font-weight: 500; }
-  .hero p.bio { margin: 0 0 22px; max-width: 60ch; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
-  .tags li {
-    font-size: 14px; background: var(--accent-soft); color: var(--accent);
-    padding: 3px 11px; border-radius: 999px;
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-block; font-size: 15px; font-weight: 500;
-    padding: 9px 18px; border-radius: 3px; border: 1px solid var(--accent);
-  }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #172d4a; border-color: #172d4a; }
-  .btn-ghost { color: var(--accent); }
-  .btn-ghost:hover { background: var(--accent-soft); }
-
-  /* Sections */
-  section { padding: 52px 0 8px; }
   h2 {
-    font-family: var(--serif); font-weight: 500; font-size: 30px;
-    margin: 0 0 24px; display: flex; align-items: baseline; gap: 16px;
+    font-size: 1.38rem;
+    margin: 42px 0 14px;
+    letter-spacing: -0.3px;
+    color: #102033;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
   }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); transform: translateY(-6px); }
-  h3 { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 32px 0 14px; }
-  h3:first-of-type { margin-top: 0; }
-
-  .lead { max-width: 68ch; }
-  .lead p { margin: 0 0 16px; }
-
-  /* Paper list */
-  .papers { list-style: none; margin: 0; padding: 0; }
-  .paper { padding: 18px 0; border-top: 1px solid var(--rule); }
-  .paper:first-child { border-top: 0; padding-top: 4px; }
-  .paper-title { font-family: var(--serif); font-size: 21px; line-height: 1.3; margin: 0 0 4px; font-weight: 500; }
-  .paper-meta { color: var(--muted); font-size: 15.5px; margin: 0; }
-  .paper-meta em { font-style: italic; }
-  .status {
-    display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: .03em;
-    padding: 1px 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px;
-    border: 1px solid var(--rule); color: var(--muted);
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #102033;
   }
-  .status.review { border-color: #c9d6e6; color: var(--accent); background: var(--accent-soft); }
-  .links { margin-top: 6px; font-size: 15px; display: flex; gap: 14px; }
-
-  /* Timeline entries */
-  .entry { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 12px 0; }
-  .entry .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
-  .entry .what { margin: 0; font-weight: 600; }
-  .entry .where { margin: 0; color: var(--muted); font-size: 15.5px; }
-  .entry .note { margin: 4px 0 0; font-size: 15.5px; }
-
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  dl.skills { margin: 0; display: grid; grid-template-columns: 110px 1fr; row-gap: 8px; column-gap: 16px; }
-  dl.skills dt { color: var(--muted); font-size: 15px; padding-top: 1px; }
-  dl.skills dd { margin: 0; }
-
-  /* Contact */
-  .contact-box {
-    background: #fff; border: 1px solid var(--rule); border-radius: 4px;
-    padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 32px 56px;
+  p {
+    margin: 0 0 16px;
+    color: var(--soft);
   }
-  .contact-box .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
-  .contact-box p { margin: 0; }
-
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+    color: var(--soft);
+  }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  a { color: #0b7c72; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f9b8e 0%, #f7b733 100%);
+    padding: 16px 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(15, 155, 142, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    margin: 6px 0 4px;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 155, 142, 0.36);
+  }
+  .btn-row {
+    margin: 22px 0 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 10px rgba(16, 32, 51, 0.05);
+    margin-bottom: 20px;
+  }
+  .note {
+    background: #fffaf0;
+    border-left: 5px solid var(--accent-b);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: #5c4a22;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0 8px;
+  }
+  .grid .card { margin-bottom: 0; }
+  .grid h3 { margin-top: 0; }
+  code {
+    background: #eef3f8;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.92em;
+    color: #26404f;
+  }
   footer {
-    max-width: 960px; margin: 0 auto; padding: 24px 28px 40px;
-    border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-top: 46px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: #7b8794;
   }
-
-  @media (max-width: 760px) {
+  @media (max-width: 640px) {
     body { font-size: 16px; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
-    .portrait { width: 160px; height: 190px; }
-    h1 { font-size: 36px; }
-    .entry { grid-template-columns: 1fr; gap: 2px; }
-    .two-col { grid-template-columns: 1fr; gap: 8px; }
-  }
-  @media print {
-    nav, .actions { display: none; }
-    body { background: #fff; }
+    .wrap { padding: 20px 14px 48px; }
+    .hero { padding: 26px 20px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; }
+    .btn { display: block; text-align: center; padding: 15px 18px; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-name" href="#top">Emanuele Bazzichi</a>
-    <div class="nav-links">
-      <a href="#research">Research</a>
-      <a href="#papers">Papers</a>
-      <a href="#talks">Talks</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+  <div class="hero">
+    <h1>📡 Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio</h1>
+    <p>Send clear spoken messages across a LoRa mesh network without internet, cell towers, or cloud servers. This experimental Android app turns everyday radio hardware into a small talking network that keeps working when everything else goes quiet.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases" aria-label="Download Meshtastic-Android-NeuralAudio">⬇️ Download Meshtastic-Android-NeuralAudio</a>
+    </div>
+    <p style="font-size:0.95rem;margin-top:14px;">Visit this link to download the application.</p>
+  </div>
+
+  <h2>✨ What This App Does</h2>
+  <p>Meshtastic-Android-NeuralAudio is a research build of the familiar Meshtastic Android app. The original Meshtastic project lets small, cheap LoRa radios talk to each other over long distances using tiny amounts of data. This fork adds something new: a neural audio system that compresses your voice so well that it fits through those same tiny radio pipes, while still sounding like a person instead of a robot.</p>
+  <p>In plain terms, you speak into your phone, the app squeezes your voice down to a very small package, your LoRa radio sends that package across the mesh, and the receiving phone rebuilds your voice. All of this happens offline. Nothing is uploaded anywhere. There are no accounts, no subscriptions, and no internet connection required once the app is set up on your devices.</p>
+  <p>This is an experimental research fork. It is meant for people who enjoy testing new radio ideas, hobbyists, emergency-preparedness groups, and anyone curious<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio</title>
+<meta name="description" content="Download Meshtastic-Android-NeuralAudio, an experimental Meshtastic Android build with offline 24kHz neural audio, Selective-Repeat ARQ, and tactical half-duplex live push-to-talk over stock LoRa firmware.">
+<meta name="keywords" content="android, codec2, ham-radio, lora, mesh-network, meshtastic, neural-audio, off-grid, onnxruntime, ptt, walkie-talkie, wavtokenizer">
+<meta name="author" content="KINGJAMES1O1">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f9b8e">
+<link rel="canonical" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meshtastic-Android-NeuralAudio">
+<meta property="og:title" content="Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio">
+<meta property="og:description" content="Experimental Meshtastic Android build with offline 24kHz neural audio, Selective-Repeat ARQ, and tactical half-duplex live push-to-talk over stock LoRa firmware.">
+<meta property="og:url" content="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio">
+<meta name="twitter:description" content="Offline 24kHz neural audio, Selective-Repeat ARQ, and live push-to-talk over stock LoRa firmware. Download guide for Windows users.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Meshtastic-Android-NeuralAudio",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Android",
+  "description": "Experimental Meshtastic Android research fork with offline 24kHz neural audio at 900bps, Selective-Repeat ARQ, and tactical half-duplex live push-to-talk over stock LoRa firmware.",
+  "url": "https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio",
+  "downloadUrl": "https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases",
+  "author": {
+    "@type": "Person",
+    "name": "KINGJAMES1O1"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #17212e;
+    --soft: #4c5a6b;
+    --line: #e3e9f0;
+    --bg: #f5f8fb;
+    --card: #ffffff;
+    --teal: #0f9b8e;
+    --amber: #f7b733;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 34px 22px 70px;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 38px 32px;
+    box-shadow: 0 4px 22px rgba(16, 32, 51, 0.07);
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.26;
+    margin: 0 0 16px;
+    letter-spacing: -0.5px;
+    color: #0d1b2a;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    margin: 46px 0 14px;
+    letter-spacing: -0.3px;
+    color: #0d1b2a;
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 24px 0 8px;
+    color: #0d1b2a;
+  }
+  p { margin: 0 0 16px; color: var(--soft); }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; color: var(--soft); }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  a { color: #0a7a70; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.06rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f9b8e 0%, #f7b733 100%);
+    padding: 17px 32px;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px rgba(15, 155, 142, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    margin: 8px 0 6px;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 155, 142, 0.38);
+  }
+  .btn-row { margin: 24px 0 12px; }
+  .btn-hint { font-size: 0.95rem; color: var(--soft); margin: 8px 0 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 3px 12px rgba(16, 32, 51, 0.05);
+    margin-bottom: 20px;
+  }
+  .note {
+    background: #fffaf0;
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    color: #5a471f;
+  }
+  .note p { color: #5a471f; margin: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 20px 0 6px;
+  }
+  .grid .card { margin-bottom: 0; }
+  .grid h3 { margin-top: 0; }
+  code {
+    background: #eef3f8;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.92em;
+    color: #26404f;
+  }
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: #7b8794;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 20px 14px 50px; }
+    .hero { padding: 26px 20px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.22rem; margin-top: 36px; }
+    .btn { display: block; text-align: center; padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>📡 Meshtastic-Android-NeuralAudio - Off-Grid Voice Over LoRa Radio</h1>
+    <p>Send clear spoken messages across a LoRa mesh network without internet, cell towers, or cloud servers. This experimental Android build turns ordinary long-range radio hardware into a small talking network that keeps working when everything else goes quiet.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases">⬇️ Download Meshtastic-Android-NeuralAudio</a>
+    </div>
+    <p class="btn-hint">Visit this link to download the application.</p>
+  </div>
+
+  <h2>✨ What This Application Does</h2>
+  <p>Meshtastic-Android-NeuralAudio is a research build of the well-known Meshtastic Android app. The original Meshtastic project lets small, inexpensive LoRa radios talk to each other over long distances using tiny amounts of data. This build adds a neural audio layer that squeezes your voice down so tightly it fits through those same tiny radio streams, while still sounding like a human being instead of a machine.</p>
+  <p>In simple terms: you speak into your phone, the app compresses your voice into a very small package, your LoRa radio passes that package across the mesh, and the receiving phone rebuilds your voice for you to hear. Everything happens offline. Nothing is uploaded anywhere. There are no accounts, no subscriptions, and no internet connection needed once you have the app installed on your devices.</p>
+  <p>The audio is captured at 24kHz and encoded with a WavTokenizer neural model running at roughly 900 bits per second. That is a tiny amount of data, which is exactly why it can travel over LoRa in the first place. A Selective-Repeat ARQ system quietly repairs packets that get lost in the air, and a tactical half-duplex live push-to-talk mode gives you the familiar walkie-talkie feel: hold to talk, release to listen.</p>
+  <p>Because this is experimental software, think of it as a workshop project rather than a finished consumer product. It is aimed at radio hobbyists, off-grid enthusiasts, emergency-preparedness groups, and curious people who like testing new ideas before everyone else does.</p>
+
+  <h2>🚀 Getting Started</h2>
+  <p>You do not need any programming knowledge to get this running. You only need to follow a few simple steps, one at a time. Take your time and read each step before doing it.</p>
+
+  <div class="card">
+    <h3>Step 1: Open the download page</h3>
+    <p>Visit this link to download the application.</p>
+    <p><a href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases">https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases</a></p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases">⬇️ Go to the Download Page</a>
+    </div>
+    <p class="btn-hint">Visit this link to download the application.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Choose the newest release</h3>
+    <p>Once the page loads, you will see a list of releases. Each release is a snapshot of the project at a point in time. Pick the one at the very top, since it is almost always the newest and most stable.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3: Download the app file</h3>
+    <p>Inside the release, look for the section called Assets. It contains the files that belong to that release. Click the file that ends with <code>.apk</code> to begin downloading it to your computer. The APK file is the installable app for Android devices.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 4: Move the file to your Android phone</h3>
+    <p>Connect your phone to your Windows computer with a USB cable. Your phone will appear in File Explorer like a USB drive. Copy the APK file into the Downloads folder on the phone, then safely unplug the cable.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 5: Install the app on the phone</h3>
+    <p>On your Android phone, open the Files or My Files app and go to Downloads. Tap the APK file you copied over. Android will ask permission to install apps from this source. Allow it once, then confirm the install. A new icon labeled Meshtastic will appear on your home screen or app drawer.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 6: First launch</h3>
+    <p>Tap the icon to open the app. Android may ask for Bluetooth and location permissions. Both are required for the app to find and connect to your LoRa radio. Accept them, and the app will guide you through connecting your device.</p>
+  </div>
+
+  <h2>🖥️ Using It on Windows</h2>
+  <p>Your Windows computer is the tool you use to download, unpack, and transfer the app. The software itself runs on an Android phone, which then talks to your LoRa radio over Bluetooth. A typical setup on Windows looks like this:</p>
+  <ul>
+    <li>A Windows computer with a working USB port and a browser such as Chrome, Edge, or Firefox.</li>
+    <li>An Android phone with Bluetooth turned on.</li>
+    <li>A LoRa radio board that is compatible with Meshtastic firmware.</li>
+    <li>A USB cable that supports data transfer, not just charging.</li>
+  </ul>
+  <p>You do not need to install any developer tools, emulators, or special drivers on Windows to get started. The browser does the downloading, File Explorer does the moving, and the phone does the running.</p>
+
+  <h2>🔋 Key Features</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🎙️ Neural voice at 900 bps</h3>
+      <p>WavTokenizer compresses speech into a remarkably small stream, making natural-sounding voice possible over LoRa's limited bandwidth.</p>
+    </div>
+    <div class="card">
+      <h3>🔁 Selective-Repeat ARQ</h3>
+      <p>Only the pieces of audio that get lost are requested again, which keeps the mesh efficient and keeps conversations flowing.</p>
+    </div>
+    <div class="card">
+      <h3>📻 Live push-to-talk</h3>
+      <p>Tactical half-duplex PTT gives you the familiar hold-to-speak walkie-talkie rhythm your group already knows.</p>
+    </div>
+    <div class="card">
+      <h3>🌐 Works fully offline</h3>
+      <p>Audio is encoded and decoded on the device itself using ONNX Runtime. No cloud, no cellular data, no accounts.</p>
+    </div>
+    <div class="card">
+      <h3>🔧 Stock LoRa firmware</h3>
+      <p>No custom radio firmware is required. The app works with the hardware and firmware your mesh already uses.</p>
+    </div>
+    <div class="card">
+      <h3>🕸️ Mesh networking</h3>
+      <p>Messages hop from node to node, extending your range far beyond what a single radio could reach alone.</p>
     </div>
   </div>
-</nav>
 
-<main id="top">
+  <h2>📦 What Comes With the Download</h2>
+  <p>The release page gives you the installable Android package along with release notes that describe what changed from the previous version. Release notes are worth a quick read, especially if you are upgrading from an older build, because they tell you what was added, improved, or fixed.</p>
+  <p>Older releases remain available further down the page. If the newest build misbehaves on your particular phone, an earlier release is often a sensible fallback. Downloading an older release works exactly the same way: choose it, open its Assets section, and grab the <code>.apk</code> file.</p>
 
-  <!-- ===== Intro ===== -->
-  <header class="hero">
-    <img class="portrait" src="assets/photo.jpg" alt="Portrait of Emanuele Bazzichi">
-    <div>
-      <h1>Emanuele Bazzichi</h1>
-      <p class="role"><strong>PhD in Economics, Networks and Business Analytics</strong><br>
-        
-      <p class="bio">
-        I am an economist and data analyst working at the intersection of complexity economics, network science and machine learning.
-        My research studies how countries develop comparative advantages and how artificial intelligence is reshaping
-        research activity and innovation. I work with large-scale data, using Python to build predictive models and turn complex data into evidence.
-      </p>
-      <ul class="tags">
-        <li>Complexity Economics</li>
-        <li>Innovation</li>
-        <li>Artificial Intelligence</li>
-        <li>Comparative Advantage</li>
-        <li>Data Analysis</li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href="files/Emanuele_Bazzichi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-        <a class="btn btn-ghost" href="mailto:emabazzichi@gmail.com">Get in touch</a>
-      </div>
-    </div>
-  </header>
+  <h2>🧭 Before You Begin</h2>
+  <div class="note">
+    <p>This is experimental research software. Expect rough edges. Test it in a small group before you rely on it for anything important, keep your existing radio setup available as a backup, and always follow the radio regulations that apply where you live.</p>
+  </div>
+  <p>You will get the best results by starting small. Install the app on two phones, connect two radios, put them on the same mesh channel, and try a short push-to-talk exchange across a room. Once that works, try a longer distance. Testing one variable at a time makes problems much easier to understand.</p>
+  <p>Battery life matters more than you might expect. Audio encoding is real work for a phone's processor, so plan for shorter run times than you would get from plain text messaging on the same hardware. Keeping the phone charged and reducing screen-on time both help considerably.</p>
 
-  <!-- ===== Research ===== -->
-  <section id="research">
-    <h2>Research</h2>
-    <div class="lead">
-      <p>
-        My doctoral work, supervised by Prof. Massimo Riccaboni at IMT Lucca, follows two connected lines of inquiry.
-      </p>
-      <p>
-        <strong>Predicting comparative advantage.</strong> Using network science and machine learning, I model
-        how the structure of related products and capabilities shapes which new export specialisations a country is
-        likely to develop, and how competition between countries changes the classic principle of relatedness.
-      </p>
-      <p>
-        <strong>AI, R&amp;D and innovation.</strong> I study how artificial intelligence affects research activity,
-        and in particular whether it helps inventors recombine knowledge from distant fields.
-      </p>
-      <p>
-        During my PhD I was a visiting researcher at the Institute for New Economic Thinking, University of Oxford
-        (2024–25), and at the TIK Centre for Technology, Innovation and Culture, University of Oslo (2025).
-      </p>
-    </div>
-  </section>
+  <h2>❓ Common Questions</h2>
+  <h3>Do I need an internet connection?</h3>
+  <p>No. You need internet only to download the app. After that, the app and your mesh operate completely offline.</p>
+  <h3>Do I need to be a programmer?</h3>
+  <p>No. If you can download a file in a browser and copy it to a phone, you can do this.</p>
+  <h3>Will it work with my existing Meshtastic radios?</h3>
+  <p>This build is designed around stock LoRa firmware, so your normal radio hardware should be suitable. Connect through the app the same way you would with standard Meshtastic.</p>
+  <h3>The phone refuses to install the file</h3>
+  <p>That is almost always the "install from unknown sources" permission. Open your phone's Settings, find the app you are installing from (usually Files or Chrome), and enable permission to install unknown apps. Then tap the APK file again.</p>
+  <h3>I cannot find the file on my phone</h3>
+  <p>Open your phone's file manager and look in the Downloads folder. If it is not there, reconnect the USB cable and confirm the phone is set to file transfer mode rather than charging only.</p>
+  <h3>Audio sounds broken or choppy</h3>
+  <p>Start by moving closer together. LoRa range is impressive, but walls, hills, and interference all take a toll. Reducing distance is the fastest way to tell whether the problem is radio-related or something else.</p>
 
-  <!-- ===== Papers ===== -->
-  <section id="papers">
-    <h2>Papers</h2>
+  <h2>🛠️ If Something Goes Wrong</h2>
+  <p>Work through these in order, and stop as soon as things start working again. Each step is quick and rules out a common cause.</p>
+  <ol>
+    <li>Close the app completely and open it again.</li>
+    <li>Turn Bluetooth off and back on, then reconnect to your radio.</li>
+    <li>Restart the phone. This clears more problems than people expect.</li>
+    <li>Confirm both phones are on the same mesh channel and region setting.</li>
+    <li>Reinstall the app from the release page using a fresh download.</li>
+    <li>Try the previous release if the newest one behaves badly on your device.</li>
+  </ol>
 
-    <h3>Publications &amp; papers under review</h3>
-    <ul class="papers">
-      <li class="paper">
-        <p class="paper-title">Bridging distant ideas: The impact of AI on R&amp;D and recombinant innovation</p>
-        <p class="paper-meta">with M. Riccaboni and F. Castellacci (2026)</p>
-        <p class="paper-meta"><span class="status review">Under review</span>Special Issue “GenAI and Economics”, <em>Journal of Economic Behavior &amp; Organization</em></p>
-        <div class="links"><a href="https://arxiv.org/abs/2604.02189" target="_blank" rel="noopener">arXiv:2604.02189 ↗</a></div>
-      </li>
-      <li class="paper">
-        <p class="paper-title">A Competition–Aware Principle of Relatedness</p>
-        <p class="paper-meta">with M. Riccaboni</p>
-        <p class="paper-meta"><span class="status review">Under review</span><em>Journal of Evolutionary Economics</em></p>
-      </li>
-    </ul>
+  <h2>🔗 Download</h2>
+  <p>Ready to try it? Visit this link to download the application.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/KINGJAMES1O1/Meshtastic-Android-NeuralAudio/releases">⬇️ Download Meshtastic-Android-NeuralAudio</a>
+  </div>
+  <p class="btn-hint">Visit this link to download the application.</p>
 
-    <h3>Working papers</h3>
-    <ul class="papers">
-      <li class="paper">
-        <p class="paper-title">Accuracy or Consistency? Multi-Scale Export Prediction with Machine Learning</p>
-        <p class="paper-meta">with M. Riccaboni</p>
-        <p class="paper-meta"><span class="status">Working paper</span></p>
-      </li>
-    </ul>
-  </section>
+  <footer>
+    <p>Meshtastic-Android-NeuralAudio is an independent experimental research fork. LoRa, Android, ONNX Runtime, and Codec2 are the property of their respective owners. Operate radio equipment only in accordance with the rules that apply in your country.</p>
+  </footer>
 
-  <!-- ===== Talks ===== -->
-  <section id="talks">
-    <h2>Conferences</h2>
-    <div class="entry"><div class="when">Jul 2026</div><div>
-      <p class="what">Beyond Automation: GenAI and Economics</p>
-      <p class="where">East China Normal University · Shanghai, China</p></div></div>
-    <div class="entry"><div class="when">May 2026</div><div>
-      <p class="what">Warsaw Innovation and Regional Economics Conference</p>
-      <p class="where">University of Warsaw · Warsaw, Poland</p></div></div>
-    <div class="entry"><div class="when">Apr 2026</div><div>
-      <p class="what">AI for Science and Innovation</p>
-      <p class="where">IMT School for Advanced Studies Lucca · Lucca, Italy</p></div></div>
-    <div class="entry"><div class="when">Jul 2024</div><div>
-      <p class="what">Conference on Economic Complexity</p>
-      <p class="where">Corvinus University of Budapest · Budapest, Hungary</p></div></div>
-    <div class="entry"><div class="when">Jun 2024</div><div>
-      <p class="what">Econophysics Colloquium 2024</p>
-      <p class="where">Complexity Science Hub · Vienna, Austria</p></div></div>
-  </section>
-
-  <!-- ===== CV ===== -->
-  <section id="cv">
-    <h2>Curriculum Vitae</h2>
-
-    <h3>Education</h3>
-    <div class="entry"><div class="when">2021 – 2026</div><div>
-      <p class="what">PhD in Systems Science — Economics, Networks and Business Analytics</p>
-      <p class="where">IMT School for Advanced Studies Lucca</p>
-      <p class="note">Advisor: Prof. Massimo Riccaboni · Final evaluation: Excellent</p></div></div>
-    <div class="entry"><div class="when">2018 – 2021</div><div>
-      <p class="what">MSc in Economics</p>
-      <p class="where">University of Pisa and Sant’Anna School of Advanced Studies</p>
-      <p class="note">110/110 cum laude</p></div></div>
-    <div class="entry"><div class="when">2014 – 2017</div><div>
-      <p class="what">BSc in Business Economics</p>
-      <p class="where">University of Pisa</p>
-      <p class="note">110/110 cum laude</p></div></div>
-
-    <h3>Research visits</h3>
-    <div class="entry"><div class="when">Jun – Oct 2025</div><div>
-      <p class="what">TIK Centre for Technology, Innovation and Culture</p>
-      <p class="where">University of Oslo · Norway</p></div></div>
-    <div class="entry"><div class="when">Oct 2024 – Jan 2025</div><div>
-      <p class="what">Institute for New Economic Thinking</p>
-      <p class="where">University of Oxford · United Kingdom</p></div></div>
-
-    <h3>Teaching</h3>
-    <div class="entry"><div class="when">2020</div><div>
-      <p class="what">Teaching Tutor, Microeconomics</p>
-      <p class="where">University of Pisa</p></div></div>
-    <div class="entry"><div class="when">2019</div><div>
-      <p class="what">Teaching Tutor, Macroeconomics</p>
-      <p class="where">University of Pisa</p></div></div>
-
-    <h3>Professional qualifications</h3>
-    <div class="entry"><div class="when">2026</div><div>
-      <p class="what">Italian National Teacher Certification, Secondary Schools (60 ECTS)</p>
-      <p class="where">University of Pisa · Class A045, Business Economics and Management</p>
-      <p class="note">Final grade: 10/10</p></div></div>
-
-    <h3>Skills &amp; languages</h3>
-    <div class="two-col">
-      <dl class="skills">
-        <dt>Methods</dt><dd>Machine learning, econometrics, network analysis</dd>
-        <dt>Software</dt><dd>Python, R</dd>
-      </dl>
-      <dl class="skills">
-        <dt>Italian</dt><dd>Native</dd>
-        <dt>English</dt><dd>C1</dd>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ===== Contact ===== -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact-box">
-      <div>
-        <p class="label">Email</p>
-        <p><a href="mailto:emabazzichi@gmail.com">emabazzichi@gmail.com</a></p>
-      </div>
-      <!-- Profiles: uncomment and add your real links
-      <div>
-        <p class="label">Profiles</p>
-        <p><a href="https://scholar.google.com/...">Google Scholar</a> · <a href="https://www.linkedin.com/in/...">LinkedIn</a> · <a href="https://orcid.org/...">ORCID</a></p>
-      </div>
-      -->
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <span>© 2026 Emanuele Bazzichi</span>
-  <span>Last updated: November 2026</span>
-</footer>
-
+</div>
 </body>
 </html>
